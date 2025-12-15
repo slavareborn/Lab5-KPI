@@ -1,0 +1,60 @@
+@startuml Library
+skinparam componentStyle rectangle
+
+package "Library System" {
+
+  [Member] <<component>>
+  [Staff] <<component>>
+
+  [SearchBook] <<interface>> {
+    +Reserve(book)
+    +Request(book)
+  }
+
+  [Fines] <<interface>> {
+    +Response(fine)
+    +Payment(fine)
+  }
+
+  [CreateBook] <<interface>> {
+    +Reserve(book)
+    +Request(book)
+  }
+
+  [UpdateBook] <<interface>> {
+    +Reserve(book)
+    +Request(book)
+  }
+
+  [DeleteBook] <<interface>> {
+    +Reserve(book)
+    +Request(book)
+  }
+
+  component TheSystem {
+    [Books] <<logical data>>
+    [FinesDB] as "Fines" <<logical data>>
+  }
+
+  '== Component Usage Relationships ==
+  [Member] --> [SearchBook]
+  [Member] --> [Fines]
+  [Member] --> TheSystem
+
+  [SearchBook] --> TheSystem
+  [Fines] --> TheSystem
+
+  [Staff] --> [CreateBook]
+  [Staff] --> [UpdateBook]
+  [Staff] --> [DeleteBook]
+
+  [CreateBook] --> TheSystem
+  [UpdateBook] --> TheSystem
+  [DeleteBook] --> TheSystem
+
+  '== Data dependency ==
+  TheSystem --> [Books]
+  TheSystem --> [FinesDB]
+}
+
+@enduml
